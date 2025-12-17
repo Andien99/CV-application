@@ -1,6 +1,7 @@
 import arrowRight from "../assets/arrow_forward_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg";
 import { useState } from "react";
 import PersonalInput from "./form_components/PersonalInput";
+import EducationInput from "./form_components/EducationInput";
 export default function Form() {
   const data = [];
   function recieveData() {
@@ -15,8 +16,16 @@ export default function Form() {
           recieveData={recieveData}
           openForm={<PersonalInput></PersonalInput>}
         ></NavItem>
-        <NavItem label="Education"></NavItem>
-        <NavItem label="Work Experience"></NavItem>
+        <NavItem
+          label="Education"
+          recieveData={recieveData}
+          openForm={<EducationInput></EducationInput>}
+        ></NavItem>
+        <NavItem
+          label="Work Experience"
+          recieveData={recieveData}
+          openForm={<EducationInput></EducationInput>}
+        ></NavItem>
         <NavItem label="Projects"></NavItem>
         <NavItem label="Technical Skills"></NavItem>
         <NavItem label="References"></NavItem>

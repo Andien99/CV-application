@@ -37,6 +37,7 @@
   background-color: var(--bg);
   padding: 0 1rem;
   border-bottom: var(--border);
+  overflow: auto;
 }
 
 .form-nav {
@@ -53,7 +54,8 @@
   grid-template-columns: 1fr 0.12fr;
 }
 
-.nav-item :hover {
+.nav-item > h2:hover,
+.nav-item > img:hover {
   background-color: rgb(75, 74, 74);
 }
 
@@ -92,4 +94,20 @@
   margin-top: 0.3em;
   padding: 0.3em 1em;
   background-color: green;
+}
+
+.graduation-date {
+  outline: none;
+  display: grid;
+  gap: 0.3em;
+  grid-template: 1fr 1fr / 0.3fr 1fr;
+  align-items: center;
+}
+
+.graduation-date > h4 {
+  grid-area: 1 / span 2;
+}
+
+.graduation-date > .label {
+  padding-left: 1em;
 }

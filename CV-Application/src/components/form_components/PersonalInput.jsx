@@ -40,7 +40,9 @@ export default function PersonalInput() {
         id="portfolio"
         placeholder="https://username.github.io/exampleportfolio/"
       />
-      <button className="next-btn">Next</button>
+      <button type="submit" className="next-btn">
+        Next
+      </button>
     </div>
   );
 }
