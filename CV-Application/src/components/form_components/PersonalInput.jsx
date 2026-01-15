@@ -8,7 +8,7 @@ export default function PersonalInput() {
         id="mobile-number"
         placeholder="04-XXXX-XXXX"
       />
-      <label htmlFor="email">Email</label>
+      <label htmlFor="email">Email:</label>
       <input
         type="email"
         name="email"
@@ -16,7 +16,7 @@ export default function PersonalInput() {
         placeholder="johndoe@gmail.com"
       />
       <label htmlFor="linkedin">
-        Linkedin (<em>If available</em>)
+        Linkedin (<em>If available</em>):
       </label>
       <input
         type="url"
@@ -32,7 +32,7 @@ export default function PersonalInput() {
         placeholder="https://github.com/username"
       />
       <label htmlFor="portfolio">
-        Portfolio Link (<em>If available</em>)
+        Portfolio Link (<em>If available</em>):
       </label>
       <input
         type="url"
@@ -40,7 +40,7 @@ export default function PersonalInput() {
         id="portfolio"
         placeholder="https://username.github.io/exampleportfolio/"
       />
-      <button type="submit" className="next-btn">
+      <button type="submit" className="next btn">
         Next
       </button>
     </div>

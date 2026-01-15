@@ -2,6 +2,10 @@ import arrowRight from "../assets/arrow_forward_24dp_FFFFFF_FILL0_wght400_GRAD0_
 import { useState } from "react";
 import PersonalInput from "./form_components/PersonalInput";
 import EducationInput from "./form_components/EducationInput";
+import ExperienceInput from "./form_components/ExperienceInput";
+import ProjectInput from "./form_components/ProjectInput";
+import SkillsInput from "./form_components/SkillsInput";
+import ReferencesInput from "./form_components/ReferencesInput";
 export default function Form() {
   const data = [];
   function recieveData() {
@@ -22,13 +26,25 @@ export default function Form() {
           openForm={<EducationInput></EducationInput>}
         ></NavItem>
         <NavItem
-          label="Work Experience"
+          label="Experience"
           recieveData={recieveData}
-          openForm={<EducationInput></EducationInput>}
+          openForm={<ExperienceInput></ExperienceInput>}
         ></NavItem>
-        <NavItem label="Projects"></NavItem>
-        <NavItem label="Technical Skills"></NavItem>
-        <NavItem label="References"></NavItem>
+        <NavItem
+          label="Projects"
+          recieveData={recieveData}
+          openForm={<ProjectInput></ProjectInput>}
+        ></NavItem>
+        <NavItem
+          label="Technical Skills"
+          recieveData={recieveData}
+          openForm={<SkillsInput></SkillsInput>}
+        ></NavItem>
+        <NavItem
+          label="References"
+          recieveData={recieveData}
+          openForm={<ReferencesInput> </ReferencesInput>}
+        ></NavItem>
       </ul>
     </div>
   );
@@ -36,15 +52,18 @@ export default function Form() {
 
 function NavItem({ label, openForm }) {
   const [isOpen, setIsOpen] = useState(false);
-
   function handleDropdown() {
     setIsOpen(!isOpen);
   }
-
   return (
-    <div className="nav-item">
+    <div className={`nav-item`}>
       <h2 onClick={handleDropdown}>{label}</h2>
-      <img src={arrowRight} alt="" onClick={handleDropdown} />
+      <img
+        className={`arrow ${isOpen ? "open" : ""}`}
+        src={arrowRight}
+        alt=""
+        onClick={handleDropdown}
+      />
       {isOpen && openForm}
     </div>
   );

@@ -24,8 +24,8 @@ export default function EducationInput() {
         id="minor"
         placeholder="Mathematics & Statistics"
       />
-      <div className="graduation-date">
-        <h4>Date of graduation:</h4>
+      <fieldset>
+        <legend>Date of graduation</legend>
         <label htmlFor="year" class="label">
           Year{" "}
         </label>
@@ -39,10 +39,10 @@ export default function EducationInput() {
           Month
         </label>
         <input type="text" name="month" id="month" placeholder="May" />
-      </div>
-      <label htmlFor="comments">Additional Comments</label>
+      </fieldset>
+      <label htmlFor="comments">Additional Comments: </label>
       <input type="text" name="comments" id="comments" />
-      <button type="submit" className="next-btn">
+      <button type="submit" className="next btn">
         Next
       </button>
     </div>

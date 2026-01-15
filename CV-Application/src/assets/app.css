@@ -2,7 +2,7 @@
   width: 100%;
   height: 100%;
   display: grid;
-  grid-template: 0.12fr 0.05fr 1fr / 1fr 1fr 1fr;
+  grid-template: 0.12fr 0.05fr 1fr / 0.8fr 1fr 1fr;
   grid-template-areas:
     "Header Header Header"
     "Navbar Navbar Navbar"
@@ -29,6 +29,11 @@
   margin-right: auto;
 }
 
+#random-btn:hover {
+  background-color: rgb(187, 4, 4);
+  border: none;
+}
+
 #form {
   display: flex;
   flex-direction: column;
@@ -38,6 +43,8 @@
   padding: 0 1rem;
   border-bottom: var(--border);
   overflow: auto;
+  scrollbar-gutter: stable;
+  min-width: 400px;
 }
 
 .form-nav {
@@ -52,19 +59,30 @@
   background-color: black;
   display: grid;
   grid-template-columns: 1fr 0.12fr;
+  padding: 0.2em 0.1em;
 }
 
-.nav-item > h2:hover,
+/* .nav-item > h2:hover,
 .nav-item > img:hover {
   background-color: rgb(75, 74, 74);
-}
+} */
 
-.nav-item > img {
-  width: 100%;
+.arrow {
+  max-width: 80%;
   padding: 12%;
   height: auto;
   align-self: center;
   justify-self: center;
+  transform: none;
+  transition: 150ms transform;
+}
+
+.arrow :hover {
+  transform: rotate(90deg);
+}
+
+.open {
+  transform: rotate(90deg);
 }
 
 .nav-item > h2 {
@@ -77,6 +95,11 @@
 }
 
 /* input stylings */
+
+input {
+  width: 100%;
+}
+
 .input {
   outline: none;
   width: 90%;
@@ -87,13 +110,31 @@
   gap: 0.3em;
   align-items: center;
   padding: 0.5em;
+  animation: dropdown 0.2s linear;
+  overflow: hidden;
 }
 
-.next-btn {
+@keyframes dropdown {
+  from {
+    height: 0;
+  }
+  to {
+    height: auto;
+  }
+}
+
+.btn {
   margin: auto;
   margin-top: 0.3em;
   padding: 0.3em 1em;
+}
+
+.next {
   background-color: green;
+}
+
+.add {
+  background-color: red;
 }
 
 .graduation-date {
