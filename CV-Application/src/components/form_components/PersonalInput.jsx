@@ -1,30 +1,17 @@
 import { useState } from "react";
+export default function PersonalInput({ liftUserData }) {
+  let thisInput = "personal";
 
-export default function PersonalInput({ recieveData }) {
-  const [inputData, setInputData] = useState({
-    name: "",
-    mobileNumber: "",
-    email: "",
-    linkedin: "",
-    github: "",
-    portfolio: "",
-  });
-
-  const handleSubmit = (e) => {
+  function handleSubmitBtn(e) {
     e.preventDefault();
-    recieveData("personal", inputData);
-  };
+  }
 
   const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setInputData({
-      ...inputData,
-      [name]: value,
-    });
+    liftUserData(thisInput, e.target.name, e.target.value);
   };
 
   return (
-    <form className="input personal" onSubmit={handleSubmit}>
+    <form className="input personal" onSubmit={handleSubmitBtn}>
       <label htmlFor="name">Name: </label>
       <input
         type="text"

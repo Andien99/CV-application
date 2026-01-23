@@ -16,8 +16,13 @@ function App() {
     references: "",
   });
 
-  function updatePreview(name, newdata) {
-    setData({ ...data, [name]: newdata });
+  function updateData(child, topic, value) {
+    let newData = { ...data[child], [topic]: value };
+    updatePreview(child, newData);
+  }
+
+  function updatePreview(child, newdata) {
+    setData({ ...data, [child]: newdata });
     console.log(data);
   }
 
@@ -26,7 +31,9 @@ function App() {
       <Header></Header>
       <Navbar></Navbar>
       <Preview data={data}></Preview>
-      <Form updatedata={(name, newdata) => updatePreview(name, newdata)}></Form>
+      <Form
+        updatedata={(child, topic, value) => updateData(child, topic, value)}
+      ></Form>
     </>
   );
 }

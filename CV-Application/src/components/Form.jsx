@@ -7,27 +7,10 @@ import ExperienceInput from "./form_components/ExperienceInput";
 import ProjectInput from "./form_components/ProjectInput";
 import SkillsInput from "./form_components/SkillsInput";
 import ReferencesInput from "./form_components/ReferencesInput";
-export default function Form(props) {
-  let data = {
-    personal: "",
-    education: "",
-    experience: "",
-    projects: "",
-    techSkills: "",
-    references: "",
-  };
-
-  function recieveData(tag, newData) {
-    for (let key of Object.keys(data)) {
-      if (key.toString() == tag) {
-        data[key] = newData;
-        return updatePreview(tag, data[tag]);
-      }
-    }
-  }
-
-  function updatePreview(tag, data) {
-    props.updatedata(tag, data);
+export default function Form({ updatedata }) {
+  function liftUserData(child, topic, value) {
+    updatedata(child, topic, value);
+    console.log(value);
   }
 
   return (
@@ -38,33 +21,30 @@ export default function Form(props) {
           label="Personal Details"
           openForm={
             <PersonalInput
-              recieveData={(tag, newData) => recieveData(tag, newData)}
+              liftUserData={(child, topic, value) =>
+                liftUserData(child, topic, value)
+              }
             ></PersonalInput>
           }
         ></NavItem>
         <NavItem
           label="Education"
-          recieveData={recieveData}
           openForm={<EducationInput></EducationInput>}
         ></NavItem>
         <NavItem
           label="Experience"
-          recieveData={recieveData}
           openForm={<ExperienceInput></ExperienceInput>}
         ></NavItem>
         <NavItem
           label="Projects"
-          recieveData={recieveData}
           openForm={<ProjectInput></ProjectInput>}
         ></NavItem>
         <NavItem
           label="Technical Skills"
-          recieveData={recieveData}
           openForm={<SkillsInput></SkillsInput>}
         ></NavItem>
         <NavItem
           label="References"
-          recieveData={recieveData}
           openForm={<ReferencesInput> </ReferencesInput>}
         ></NavItem>
       </ul>

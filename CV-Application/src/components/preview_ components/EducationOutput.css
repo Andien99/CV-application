@@ -1,7 +1,7 @@
 .label-education {
   display: grid;
   font-weight: bold;
-  font-size: 1.1em;
+  font-size: 1em;
 }
 
 .divider {
@@ -12,28 +12,29 @@
 }
 
 .institution {
-  font-size: 0.9em;
+  font-size: 0.8em;
 }
 
 .output.graduation-date {
   display: flex;
-  font-size: 0.9em;
+  font-size: 0.8em;
   justify-self: end;
 }
 
 .subheading-education {
   display: grid;
-  font-size: 0.9em;
+  font-size: 0.8em;
   grid-template: 1fr 1fr / 2fr 1fr;
 }
 
 .output.degree {
   font-style: italic;
   font-weight: 250;
+  font-size: 0.8em;
 }
 
 .output.location {
-  font-size: 0.9em;
+  font-size: 0.8em;
   justify-self: end;
   font-style: italic;
   font-weight: 250;
@@ -42,4 +43,5 @@
 .output.comments > * {
   padding-left: 1em;
   font-weight: 250;
+  font-size: 0.8em;
 }
