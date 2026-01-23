@@ -1,0 +1,126 @@
+/* Form stylings */
+
+#random-btn {
+  background-color: red;
+  margin-top: 1em;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#random-btn:hover {
+  background-color: rgb(187, 4, 4);
+  border: none;
+}
+
+#form {
+  display: flex;
+  flex-direction: column;
+  grid-area: Form;
+  height: var(--nav-size);
+  background-color: var(--bg);
+  padding: 0 1rem;
+  border-bottom: var(--border);
+  overflow: auto;
+  scrollbar-gutter: stable;
+  min-width: 400px;
+}
+
+.form-nav {
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7em;
+  padding: 1em 0;
+}
+
+.nav-item {
+  background-color: black;
+  display: grid;
+  grid-template-columns: 1fr 0.12fr;
+  padding: 0.2em 0.1em;
+}
+
+/* .nav-item > h2:hover,
+.nav-item > img:hover {
+  background-color: rgb(75, 74, 74);
+} */
+
+.arrow {
+  max-width: 80%;
+  padding: 12%;
+  height: auto;
+  align-self: center;
+  justify-self: center;
+  transform: none;
+  transition: 150ms transform;
+}
+
+.arrow :hover {
+  transform: rotate(90deg);
+}
+
+.open {
+  transform: rotate(90deg);
+}
+
+.nav-item > h2 {
+  padding: 0.2em 1em;
+  color: white;
+}
+
+/* input stylings */
+
+input {
+  width: 100%;
+}
+
+.input {
+  width: 90%;
+  justify-self: center;
+  grid-column: 1 / span 2;
+  color: white;
+  display: grid;
+  gap: 0.3em;
+  align-items: center;
+  padding: 0.5em;
+  animation: dropdown 0.2s linear;
+  overflow: hidden;
+}
+
+@keyframes dropdown {
+  from {
+    height: 0;
+  }
+  to {
+    height: auto;
+  }
+}
+
+.btn {
+  margin: auto;
+  margin-top: 0.3em;
+  padding: 0.3em 1em;
+}
+
+.next {
+  background-color: green;
+}
+
+.add {
+  background-color: red;
+}
+
+.graduation-date {
+  display: grid;
+  gap: 0.3em;
+  grid-template: 1fr 1fr / 0.3fr 1fr;
+  align-items: center;
+}
+
+.graduation-date > h4 {
+  grid-area: 1 / span 2;
+}
+
+.graduation-date > .label {
+  padding-left: 1em;
+}

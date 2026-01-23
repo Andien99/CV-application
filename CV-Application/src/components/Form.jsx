@@ -1,3 +1,4 @@
+import "./form.css";
 import arrowRight from "../assets/arrow_forward_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.svg";
 import { useState } from "react";
 import PersonalInput from "./form_components/PersonalInput";
@@ -6,19 +7,40 @@ import ExperienceInput from "./form_components/ExperienceInput";
 import ProjectInput from "./form_components/ProjectInput";
 import SkillsInput from "./form_components/SkillsInput";
 import ReferencesInput from "./form_components/ReferencesInput";
-export default function Form() {
-  const data = [];
-  function recieveData() {
-    console.log("Data has been sent");
+export default function Form(props) {
+  let data = {
+    personal: "",
+    education: "",
+    experience: "",
+    projects: "",
+    techSkills: "",
+    references: "",
+  };
+
+  function recieveData(tag, newData) {
+    for (let key of Object.keys(data)) {
+      if (key.toString() == tag) {
+        data[key] = newData;
+        return updatePreview(tag, data[tag]);
+      }
+    }
   }
+
+  function updatePreview(tag, data) {
+    props.updatedata(tag, data);
+  }
+
   return (
     <div id="form">
       <button id="random-btn"> Randomise Me!</button>
       <ul className="form-nav">
         <NavItem
           label="Personal Details"
-          recieveData={recieveData}
-          openForm={<PersonalInput></PersonalInput>}
+          openForm={
+            <PersonalInput
+              recieveData={(tag, newData) => recieveData(tag, newData)}
+            ></PersonalInput>
+          }
         ></NavItem>
         <NavItem
           label="Education"

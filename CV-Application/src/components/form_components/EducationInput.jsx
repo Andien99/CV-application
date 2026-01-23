@@ -41,7 +41,7 @@ export default function EducationInput() {
         <input type="text" name="month" id="month" placeholder="May" />
       </fieldset>
       <label htmlFor="comments">Additional Comments: </label>
-      <input type="text" name="comments" id="comments" />
+      <textarea rows="5" type="text" name="comments" id="comments" />
       <button type="submit" className="next btn">
         Next
       </button>
