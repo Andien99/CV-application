@@ -29,23 +29,53 @@ export default function Form({ updatedata }) {
         ></NavItem>
         <NavItem
           label="Education"
-          openForm={<EducationInput></EducationInput>}
+          openForm={
+            <EducationInput
+              liftUserData={(child, topic, value) =>
+                liftUserData(child, topic, value)
+              }
+            ></EducationInput>
+          }
         ></NavItem>
         <NavItem
           label="Experience"
-          openForm={<ExperienceInput></ExperienceInput>}
+          openForm={
+            <ExperienceInput
+              liftUserData={(child, topic, value) =>
+                liftUserData(child, topic, value)
+              }
+            ></ExperienceInput>
+          }
         ></NavItem>
         <NavItem
           label="Projects"
-          openForm={<ProjectInput></ProjectInput>}
+          openForm={
+            <ProjectInput
+              liftUserData={(child, topic, value) =>
+                liftUserData(child, topic, value)
+              }
+            ></ProjectInput>
+          }
         ></NavItem>
         <NavItem
           label="Technical Skills"
-          openForm={<SkillsInput></SkillsInput>}
+          openForm={
+            <SkillsInput
+              liftUserData={(child, topic, value) =>
+                liftUserData(child, topic, value)
+              }
+            ></SkillsInput>
+          }
         ></NavItem>
         <NavItem
           label="References"
-          openForm={<ReferencesInput> </ReferencesInput>}
+          openForm={
+            <ReferencesInput
+              liftUserData={(child, topic, value) =>
+                liftUserData(child, topic, value)
+              }
+            ></ReferencesInput>
+          }
         ></NavItem>
       </ul>
     </div>

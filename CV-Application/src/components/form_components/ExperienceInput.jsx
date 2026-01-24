@@ -1,6 +1,6 @@
 export default function ExperienceInput() {
   return (
-    <div class="experience input">
+    <div className="experience input">
       <label htmlFor="company-name">Company name:</label>
       <input
         type="text"
@@ -39,9 +39,6 @@ export default function ExperienceInput() {
         id="responsibility"
         placeholder="Designed..., Managed..., Supported..."
       />
-      <button type="submit" className="next btn">
-        Next
-      </button>
     </div>
   );
 }

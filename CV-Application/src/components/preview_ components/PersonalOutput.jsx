@@ -2,7 +2,7 @@ export default function PersonalOutput({ personal }) {
   return (
     <div className="output-personal">
       <header className="personal-name">{personal.name}</header>
-      <div class="personal-content">
+      <div className="personal-content">
         <div className="container-mobile">
           {personal.mobileNumber !== undefined ? (
             <span className="material-symbols-outlined">phone_enabled</span>

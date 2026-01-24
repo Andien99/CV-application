@@ -1,9 +1,10 @@
 import { useState } from "react";
-export default function PersonalInput({ liftUserData }) {
+export default function PersonalInput({ liftUserData, nextBtn }) {
   let thisInput = "personal";
 
   function handleSubmitBtn(e) {
     e.preventDefault();
+    nextBtn(thisInput);
   }
 
   const handleInputChange = (e) => {
@@ -65,9 +66,6 @@ export default function PersonalInput({ liftUserData }) {
         placeholder="https://username.github.io/exampleportfolio/"
         onChange={handleInputChange}
       />
-      <button type="submit" className="next btn">
-        Next
-      </button>
     </form>
   );
 }

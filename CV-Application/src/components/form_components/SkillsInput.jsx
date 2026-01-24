@@ -22,9 +22,6 @@ export default function SkillsInput() {
         id="libraries"
         placeholder="ReactJS, Spring Boot, NodeJS..."
       />
-      <button type="submit" className="next btn">
-        Next
-      </button>
     </div>
   );
 }

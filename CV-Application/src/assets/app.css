@@ -38,9 +38,8 @@
 }
 
 .preview-page {
-  width: auto;
-  min-width: 600px;
-  height: auto;
+  width: 800px;
+  height: 1132px;
   padding: 0.5em;
   background-color: white;
   aspect-ratio: 1/1.31;

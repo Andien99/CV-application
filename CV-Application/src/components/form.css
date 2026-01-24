@@ -83,6 +83,7 @@ input {
   gap: 0.3em;
   align-items: center;
   padding: 0.5em;
+  padding-bottom: 1em;
   animation: dropdown 0.2s linear;
   overflow: hidden;
 }

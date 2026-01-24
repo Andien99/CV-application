@@ -39,9 +39,6 @@ export default function ReferencesInput() {
         placeholder="john.doe@example.com"
       />
       <button className="add btn">+</button>
-      <button type="submit" className="next btn">
-        Next
-      </button>
     </div>
   );
 }

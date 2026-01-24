@@ -1,20 +1,44 @@
 import "./EducationOutput.css";
+export default function EducationOutput({ education }) {
+  let thisComment;
+  //IIFE that formats education.comments into an array seperated by linebreaks
+  (() => {
+    if (education.comments == undefined) return;
+    if (education.comments.includes("\n") == false) {
+      thisComment = [education.comments];
+    } else {
+      thisComment = education.comments.split("\n");
+    }
+  })();
 
-export default function EducationOutput() {
+  function CommentOutput() {
+    if (thisComment == undefined) return;
+    console.log(thisComment);
+    return (
+      <div>
+        {thisComment.map((newline) => (
+          <h5>{newline}</h5>
+        ))}
+      </div>
+    );
+  }
+
   return (
-    <div>
+    <div className="output-education">
       <header className="label-education">Education</header>
       <div className="divider"></div>
       <div className="subheading-education">
-        <h2 className="institution">University of Melbourne</h2>
-        <h2 className="output graduation-date">May 2026</h2>
+        <h2 className="institution">{education.university}</h2>
+        <h2 className="output graduation-date">
+          {education.month} {education.year}
+        </h2>
         <h4 className="output degree">
-          Bachelor of Computer Engineering — Minor in Artificial Intelligence
+          {education.degree} {education.minor && "—"} {education.minor}
         </h4>
         <h4 className="output location">Melbourne</h4>
       </div>
       <div className="output comments">
-        <h5>- Check one</h5>
+        <CommentOutput></CommentOutput>
       </div>
     </div>
   );
