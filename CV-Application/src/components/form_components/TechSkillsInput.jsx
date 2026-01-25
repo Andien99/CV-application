@@ -1,4 +1,4 @@
-export default function SkillsInput() {
+export default function TechSkillsInput({ liftUserData }) {
   return (
     <div className="skills input">
       <label htmlFor="languages">Languages:</label>
@@ -7,19 +7,22 @@ export default function SkillsInput() {
         name="languages"
         id="languages"
         placeholder="Python, JS, Java..."
+        value={userdata.techSkills.projectLink}
       />
-      <label htmlFor="developer-tools">Developer Tools:</label>
+      <label htmlFor="developerTools">Developer Tools:</label>
       <input
         type="text"
-        name="developer-tools"
-        id="developer-tools"
+        name="developerTools"
+        id="developerTools"
         placeholder="AWS, Git, Jest..."
+        value={userdata.techSkills.projectLink}
       />
       <label htmlFor="libraries">Libraries:</label>
       <input
         type="text"
         name="libraries"
         id="libraries"
+        value={userdata.techSkills.libraries}
         placeholder="ReactJS, Spring Boot, NodeJS..."
       />
     </div>

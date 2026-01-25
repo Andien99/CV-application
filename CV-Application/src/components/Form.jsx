@@ -5,9 +5,9 @@ import PersonalInput from "./form_components/PersonalInput";
 import EducationInput from "./form_components/EducationInput";
 import ExperienceInput from "./form_components/ExperienceInput";
 import ProjectInput from "./form_components/ProjectInput";
-import SkillsInput from "./form_components/SkillsInput";
+import TechSkillsInput from "./form_components/TechSkillsInput";
 import ReferencesInput from "./form_components/ReferencesInput";
-export default function Form({ updatedata }) {
+export default function Form({ updatedata, userdata }) {
   function liftUserData(child, topic, value) {
     updatedata(child, topic, value);
     console.log(value);
@@ -24,6 +24,7 @@ export default function Form({ updatedata }) {
               liftUserData={(child, topic, value) =>
                 liftUserData(child, topic, value)
               }
+              userdata={userdata}
             ></PersonalInput>
           }
         ></NavItem>
@@ -34,6 +35,7 @@ export default function Form({ updatedata }) {
               liftUserData={(child, topic, value) =>
                 liftUserData(child, topic, value)
               }
+              userdata={userdata}
             ></EducationInput>
           }
         ></NavItem>
@@ -44,6 +46,7 @@ export default function Form({ updatedata }) {
               liftUserData={(child, topic, value) =>
                 liftUserData(child, topic, value)
               }
+              userdata={userdata}
             ></ExperienceInput>
           }
         ></NavItem>
@@ -54,17 +57,19 @@ export default function Form({ updatedata }) {
               liftUserData={(child, topic, value) =>
                 liftUserData(child, topic, value)
               }
+              userdata={userdata}
             ></ProjectInput>
           }
         ></NavItem>
         <NavItem
           label="Technical Skills"
           openForm={
-            <SkillsInput
+            <TechSkillsInput
               liftUserData={(child, topic, value) =>
                 liftUserData(child, topic, value)
               }
-            ></SkillsInput>
+              userdata={userdata}
+            ></TechSkillsInput>
           }
         ></NavItem>
         <NavItem
@@ -74,6 +79,7 @@ export default function Form({ updatedata }) {
               liftUserData={(child, topic, value) =>
                 liftUserData(child, topic, value)
               }
+              userdata={userdata}
             ></ReferencesInput>
           }
         ></NavItem>

@@ -11,7 +11,7 @@ function App() {
     personal: "",
     education: "",
     experience: "",
-    projects: "",
+    project: "",
     techSkills: "",
     references: "",
   });
@@ -33,6 +33,7 @@ function App() {
       <Preview data={data}></Preview>
       <Form
         updatedata={(child, topic, value) => updateData(child, topic, value)}
+        userdata={data}
       ></Form>
     </>
   );

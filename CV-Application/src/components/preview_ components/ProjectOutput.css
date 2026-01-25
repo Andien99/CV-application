@@ -1,0 +1,49 @@
+.label-project {
+  display: grid;
+  font-weight: bold;
+  font-size: 1em;
+}
+
+.divider {
+  width: 100%;
+  height: 2px;
+  background-color: black;
+  margin-bottom: 0.5em;
+}
+
+.projectTitle {
+  font-size: 1em;
+}
+
+.subheading-project {
+  display: flex;
+  font-size: 0.9em;
+  justify-content: space-between;
+}
+
+.left-side {
+  gap: 0.5em;
+  display: flex;
+}
+
+.output.website {
+  font-style: italic;
+  font-weight: 300;
+  font-size: 0.9em;
+}
+
+.output.src {
+  font-style: italic;
+  font-weight: 300;
+  font-size: 0.9em;
+}
+
+.output.languages {
+  font-size: 1em;
+}
+
+.output.description > * {
+  padding-left: 0.9em;
+  font-weight: 300;
+  font-size: 0.8em;
+}

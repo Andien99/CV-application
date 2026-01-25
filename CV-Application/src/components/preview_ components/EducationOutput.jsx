@@ -15,18 +15,18 @@ export default function EducationOutput({ education }) {
     if (thisComment == undefined) return;
     console.log(thisComment);
     return (
-      <div>
+      <>
         {thisComment.map((newline) => (
           <h5>{newline}</h5>
         ))}
-      </div>
+      </>
     );
   }
 
   return (
     <div className="output-education">
-      <header className="label-education">Education</header>
-      <div className="divider"></div>
+      <header className="label-education">{education && "Education"}</header>
+      {education && <div className="divider"></div>}
       <div className="subheading-education">
         <h2 className="institution">{education.university}</h2>
         <h2 className="output graduation-date">
@@ -35,7 +35,7 @@ export default function EducationOutput({ education }) {
         <h4 className="output degree">
           {education.degree} {education.minor && "—"} {education.minor}
         </h4>
-        <h4 className="output location">Melbourne</h4>
+        <h4 className="output location">{education.state}</h4>
       </div>
       <div className="output comments">
         <CommentOutput></CommentOutput>

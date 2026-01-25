@@ -1,35 +1,55 @@
-export default function ProjectInput() {
+export default function ProjectInput({ liftUserData, userdata }) {
+  let thisInput = "project";
+
+  const handleInputChange = (e) => {
+    liftUserData(thisInput, e.target.name, e.target.value);
+  };
+
   return (
     <div className="project input">
-      <label htmlFor="project-title">Project title: </label>
+      <label htmlFor="projectTitle">Project title: </label>
       <input
         type="text"
-        name="project-title"
-        id="project-title"
+        name="projectTitle"
+        id="projectTitle"
         placeholder="To-do-list"
+        value={userdata.project.projectTitle}
+        onChange={handleInputChange}
       />
-      <label htmlFor="source-code">Source code:</label>
+      <label htmlFor="sourceCode">Source code:</label>
       <input
         type="url"
-        name="source-code"
-        id="source-code"
+        name="sourceCode"
+        id="sourceCode"
+        value={userdata.project.sourceCode}
+        onChange={handleInputChange}
         placeholder="http://..."
       />
-      <label htmlFor="project-link">Project link:</label>
+      <label htmlFor="projectLink">Project link:</label>
       <input
         type="text"
-        name="project-link"
-        id="project-link"
+        name="projectLink"
+        id="projectLink"
+        value={userdata.project.projectLink}
+        onChange={handleInputChange}
         placeholder="http://..."
       />
-      <label htmlFor="project-description">Project description: </label>
-      <input type="text" name="project-description" id="project-description" />
+      <label htmlFor="description">Project description: </label>
+      <textarea
+        type="text"
+        rows={5}
+        name="description"
+        id="description"
+        onChange={handleInputChange}
+      />
       <label htmlFor="langauges">Key Languages/Frameworks/Libraries:</label>
       <input
         type="text"
-        name="langauges"
+        name="languages"
         id="languages"
         placeholder="React, JS, SQL..."
+        value={userdata.project.languages}
+        onChange={handleInputChange}
       />
       <button className="add btn">+</button>
       <button type="submit" className="next btn">

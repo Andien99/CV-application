@@ -12,41 +12,40 @@
 }
 
 .institution {
-  font-size: 0.8em;
+  font-size: 1em;
 }
 
 .output.graduation-date {
   display: flex;
-  font-size: 0.8em;
+  font-size: 0.9em;
   justify-self: end;
 }
 
 .subheading-education {
   display: grid;
-  font-size: 0.8em;
+  font-size: 0.9em;
   grid-template: 1fr 1fr / 2fr 1fr;
 }
 
 .output.degree {
   font-style: italic;
   font-weight: 250;
-  font-size: 0.8em;
+  font-size: 0.9em;
 }
 
 .output.location {
-  font-size: 0.8em;
+  font-size: 0.9em;
   justify-self: end;
   font-style: italic;
   font-weight: 250;
 }
 
 .output.comments > * {
-  padding-left: 1em;
-  font-weight: 250;
-  font-size: 0.8em;
+  padding-left: 0.9em;
+  font-weight: 200;
+  font-size: 0.9em;
 }
 
 h5 {
   text-wrap: auto;
-  font-weight: 300;
 }

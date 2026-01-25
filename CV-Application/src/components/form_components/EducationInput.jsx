@@ -15,6 +15,14 @@ export default function EducationInput({ liftUserData }) {
         placeholder="The University of Colombia"
         onChange={handleInputChange}
       />
+      <label htmlFor="state">State: </label>
+      <input
+        type="text"
+        name="state"
+        id="state"
+        placeholder="Colombia"
+        onChange={handleInputChange}
+      />
       <label htmlFor="degree">Title of education:</label>
       <input
         type="text"

@@ -1,4 +1,4 @@
-export default function ReferencesInput() {
+export default function ReferencesInput({ liftUserData }) {
   return (
     <div className="references input">
       <label htmlFor="name">Name: </label>
