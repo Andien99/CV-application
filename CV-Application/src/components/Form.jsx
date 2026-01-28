@@ -7,10 +7,10 @@ import ExperienceInput from "./form_components/ExperienceInput";
 import ProjectInput from "./form_components/ProjectInput";
 import TechSkillsInput from "./form_components/TechSkillsInput";
 import ReferencesInput from "./form_components/ReferencesInput";
-export default function Form({ updatedata, userdata }) {
-  function liftUserData(child, topic, value) {
-    updatedata(child, topic, value);
-    console.log(value);
+export default function Form({ updatedata, userdata, add }) {
+  //child: project, topic = name, value: [subject: value]
+  function liftUserData(label, key, data) {
+    updatedata(label, key, data);
   }
 
   return (
@@ -58,6 +58,7 @@ export default function Form({ updatedata, userdata }) {
                 liftUserData(child, topic, value)
               }
               userdata={userdata}
+              addProject={(section) => add(section)}
             ></ProjectInput>
           }
         ></NavItem>

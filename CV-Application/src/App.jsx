@@ -11,14 +11,50 @@ function App() {
     personal: "",
     education: "",
     experience: "",
-    project: "",
+    projects: [
+      {
+        name: "",
+        src: "",
+        url: "",
+        description: "",
+        key: crypto.randomUUID(),
+      },
+    ],
     techSkills: "",
     references: "",
   });
 
-  function updateData(child, topic, value) {
-    let newData = { ...data[child], [topic]: value };
-    updatePreview(child, newData);
+  function updateProjects(key, newdata) {
+    setData({
+      ...data,
+      projects: data.projects.map((project) =>
+        project.key === key ? { ...project, ...newdata } : project,
+      ),
+    });
+  }
+
+  function addTemplate(section) {
+    if (section == "project")
+      setData({
+        ...data,
+        projects: [
+          ...data.projects,
+          {
+            name: "",
+            src: "",
+            url: "",
+            description: "",
+            key: crypto.randomUUID(),
+          },
+        ],
+      });
+  }
+
+  function updateData(label, key = null, newdata) {
+    if (label == "project") updateProjects(key, newdata);
+    console.log(data);
+    // let newData = { ...data[child], [topic]: value };
+    // updatePreview(child, newData);
   }
 
   function updatePreview(child, newdata) {
@@ -34,6 +70,7 @@ function App() {
       <Form
         updatedata={(child, topic, value) => updateData(child, topic, value)}
         userdata={data}
+        add={(section) => addTemplate(section)}
       ></Form>
     </>
   );

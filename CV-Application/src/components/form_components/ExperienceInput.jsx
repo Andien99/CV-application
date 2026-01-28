@@ -2,7 +2,7 @@ export default function ExperienceInput({ liftUserData, userdata }) {
   let thisInput = "experience";
 
   const handleInputChange = (e) => {
-    e.liftUserData(thisInput, e.target.name, e.target.value);
+    liftUserData(thisInput, e.target.name, e.target.value);
   };
 
   return (

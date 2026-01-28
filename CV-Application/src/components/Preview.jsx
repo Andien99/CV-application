@@ -11,7 +11,7 @@ export default function Preview({ data }) {
         <PersonalOutput personal={data.personal}></PersonalOutput>
         <EducationOutput education={data.education}></EducationOutput>
         <ExperienceOutput experience={data.experience}></ExperienceOutput>
-        <ProjectsOutput project={data.project}></ProjectsOutput>
+        <ProjectsOutput projects={data.projects}></ProjectsOutput>
         <TechSkillsOutput techskills={data.techskills}></TechSkillsOutput>
         <ReferencesOutput references={data.references}></ReferencesOutput>
         <></>

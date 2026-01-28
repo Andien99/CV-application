@@ -1,17 +1,17 @@
 import "./ProjectOutput.css";
-export default function ProjectsOutput({ project }) {
+export default function ProjectsOutput({ projects }) {
   let thisComment;
   //IIFE that formats project.description into an array seperated by linebreaks
   (() => {
-    if (project.description == undefined) return;
-    if (project.description.includes("\n") == false) {
-      thisComment = [project.description];
+    if (projects.description == undefined) return;
+    if (projects.description.includes("\n") == false) {
+      thisComment = [projects.description];
     } else {
-      thisComment = project.description.split("\n");
+      thisComment = projects.description.split("\n");
     }
   })();
 
-  function DesscriptionOutput() {
+  function DescriptionOutput() {
     if (thisComment == undefined) return;
     console.log(thisComment);
     return (
@@ -24,31 +24,35 @@ export default function ProjectsOutput({ project }) {
   }
 
   return (
-    <div className="output-project">
-      <header className="label-project">{project && "Project"}</header>
-      {project && <div className="divider"></div>}
-      <div className="subheading-project">
+    <div className="output-projects">
+      <header className="label-projects">{projects && "projects"}</header>
+      {projects && <div className="divider"></div>}
+      <div className="subheading-projects">
         <div className="left-side">
-          <h2 className="projectTitle">{project.projectTitle}</h2>
-          {project.projectLink && (
+          <h2 className="projectsTitle">{projects.projectsTitle}</h2>
+          {projects.projectsLink && (
             <a
               className="output website"
-              href={project.projectLink}
+              href={projects.projectsLink}
               target="_blank"
             >
               Website
             </a>
           )}
-          {project.sourceCode && (
-            <a className="output src" href={project.sourceCode} target="_blank">
+          {projects.sourceCode && (
+            <a
+              className="output src"
+              href={projects.sourceCode}
+              target="_blank"
+            >
               Source Code
             </a>
           )}
         </div>
-        <h2 className="output languages">{project.languages}</h2>
+        <h2 className="output languages">{projects.languages}</h2>
       </div>
       <div className="output description">
-        <DesscriptionOutput></DesscriptionOutput>
+        <DescriptionOutput></DescriptionOutput>
       </div>
     </div>
   );
