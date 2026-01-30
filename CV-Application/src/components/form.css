@@ -40,6 +40,10 @@
   padding: 0.2em 0.1em;
 }
 
+.nav-item > div {
+  grid-column: span 2;
+}
+
 /* .nav-item > h2:hover,
 .nav-item > img:hover {
   background-color: rgb(75, 74, 74);
@@ -88,6 +92,19 @@ input {
   overflow: hidden;
 }
 
+form.input {
+  border: 1px solid white;
+  border-radius: 6px;
+  justify-self: center;
+  margin-bottom: 1em;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 1em;
+}
+
 @keyframes dropdown {
   from {
     height: 0;
@@ -108,7 +125,16 @@ input {
 }
 
 .add {
+  background-color: green;
+}
+
+.remove-btn {
   background-color: red;
+  width: 6em;
+  justify-self: center;
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5em;
 }
 
 .graduation-date {

@@ -7,7 +7,7 @@ import ExperienceInput from "./form_components/ExperienceInput";
 import ProjectInput from "./form_components/ProjectInput";
 import TechSkillsInput from "./form_components/TechSkillsInput";
 import ReferencesInput from "./form_components/ReferencesInput";
-export default function Form({ updatedata, userdata, add }) {
+export default function Form({ updatedata, userdata, add, remove }) {
   //child: project, topic = name, value: [subject: value]
   function liftUserData(label, key, data) {
     updatedata(label, key, data);
@@ -36,6 +36,8 @@ export default function Form({ updatedata, userdata, add }) {
                 liftUserData(child, topic, value)
               }
               userdata={userdata}
+              addEducation={(section) => add(section)}
+              removeEducation={remove}
             ></EducationInput>
           }
         ></NavItem>
@@ -47,6 +49,8 @@ export default function Form({ updatedata, userdata, add }) {
                 liftUserData(child, topic, value)
               }
               userdata={userdata}
+              addExperience={(section) => add(section)}
+              removeExperience={remove}
             ></ExperienceInput>
           }
         ></NavItem>
@@ -59,6 +63,7 @@ export default function Form({ updatedata, userdata, add }) {
               }
               userdata={userdata}
               addProject={(section) => add(section)}
+              removeProject={remove}
             ></ProjectInput>
           }
         ></NavItem>
@@ -81,6 +86,8 @@ export default function Form({ updatedata, userdata, add }) {
                 liftUserData(child, topic, value)
               }
               userdata={userdata}
+              addReference={(section) => add(section)}
+              removeReference={remove}
             ></ReferencesInput>
           }
         ></NavItem>

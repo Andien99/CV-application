@@ -9,8 +9,29 @@ import { useState } from "react";
 function App() {
   const [data, setData] = useState({
     personal: "",
-    education: "",
-    experience: "",
+    education: [
+      {
+        university: "",
+        state: "",
+        degree: "",
+        minor: "",
+        year: "",
+        month: "",
+        comments: "",
+        key: crypto.randomUUID(),
+      },
+    ],
+    experience: [
+      {
+        company: "",
+        jobTitle: "",
+        startDate: "",
+        endDate: "",
+        location: "",
+        responsibility: "",
+        key: crypto.randomUUID(),
+      },
+    ],
     projects: [
       {
         name: "",
@@ -20,21 +41,36 @@ function App() {
         key: crypto.randomUUID(),
       },
     ],
-    techSkills: "",
-    references: "",
+    techSkills: {
+      languages: "",
+      developerTools: "",
+      libraries: "",
+    },
+    references: [
+      {
+        name: "",
+        title: "",
+        company: "",
+        address: "",
+        mobile: "",
+        email: "",
+        key: crypto.randomUUID(),
+      },
+    ],
   });
 
-  function updateProjects(key, newdata) {
+  function updateArr(label, key, newdata) {
+    console.log("data:" + data + "key:" + key + "newdata:" + newdata);
     setData({
       ...data,
-      projects: data.projects.map((project) =>
+      [label]: data[label].map((project) =>
         project.key === key ? { ...project, ...newdata } : project,
       ),
     });
   }
 
   function addTemplate(section) {
-    if (section == "project")
+    if (section == "projects")
       setData({
         ...data,
         projects: [
@@ -48,17 +84,78 @@ function App() {
           },
         ],
       });
+    if (section == "experience")
+      setData({
+        ...data,
+        experience: [
+          ...data.experience,
+          {
+            company: "",
+            jobTitle: "",
+            startDate: "",
+            endDate: "",
+            location: "",
+            responsibility: "",
+            key: crypto.randomUUID(),
+          },
+        ],
+      });
+    if (section == "education")
+      setData({
+        ...data,
+        education: [
+          ...data.education,
+          {
+            university: "",
+            state: "",
+            degree: "",
+            minor: "",
+            year: "",
+            month: "",
+            comments: "",
+            key: crypto.randomUUID(),
+          },
+        ],
+      });
+    if (section == "references")
+      setData({
+        ...data,
+        references: [
+          ...data.references,
+          {
+            name: "",
+            title: "",
+            company: "",
+            address: "",
+            mobile: "",
+            email: "",
+            key: crypto.randomUUID(),
+          },
+        ],
+      });
+  }
+
+  function removeSection(e, key, section) {
+    e.preventDefault();
+    console.log(key, section);
+    setData({
+      ...data,
+      [section]: data[section].filter((item) => item.key !== key),
+    });
   }
 
   function updateData(label, key = null, newdata) {
-    if (label == "project") updateProjects(key, newdata);
-    console.log(data);
-    // let newData = { ...data[child], [topic]: value };
-    // updatePreview(child, newData);
+    console.log(label, key, newdata);
+    if (label == "projects") updateArr(label, key, newdata);
+    if (label == "experience") updateArr(label, key, newdata);
+    if (label == "education") updateArr(label, key, newdata);
+    if (label == "techSkills") updatePreview(label, newdata);
+    if (label == "references") updateArr(label, key, newdata);
   }
 
-  function updatePreview(child, newdata) {
-    setData({ ...data, [child]: newdata });
+  function updatePreview(label, newdata) {
+    console.log(newdata);
+    setData({ ...data, [label]: { ...data[label], [newdata[0]]: newdata[1] } });
     console.log(data);
   }
 
@@ -71,6 +168,7 @@ function App() {
         updatedata={(child, topic, value) => updateData(child, topic, value)}
         userdata={data}
         add={(section) => addTemplate(section)}
+        remove={(e, key, section) => removeSection(e, key, section)}
       ></Form>
     </>
   );

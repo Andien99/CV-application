@@ -1,7 +1,7 @@
 import { useState } from "react";
 import disableDropdown from "./DisableDropdown";
 
-function RenderProjects({ currentProjects, handleInputChange }) {
+function RenderProjects({ currentProjects, handleInputChange, removeProject }) {
   return (
     <div>
       {currentProjects.map((project) => (
@@ -50,13 +50,24 @@ function RenderProjects({ currentProjects, handleInputChange }) {
             placeholder="React, JS, SQL..."
             onChange={(e) => handleInputChange(e, project.key, "languages")}
           />
+          <button
+            className="remove-btn"
+            onClick={(e) => removeProject(e, project.key, "projects")}
+          >
+            Remove
+          </button>
         </form>
       ))}
     </div>
   );
 }
 
-export default function ProjectInput({ liftUserData, userdata, addProject }) {
+export default function ProjectInput({
+  liftUserData,
+  userdata,
+  addProject,
+  removeProject,
+}) {
   function findProjectByKey(key) {
     let thisproject = userdata.projects.find((project) => {
       if (project.key === key) return project;
@@ -66,27 +77,22 @@ export default function ProjectInput({ liftUserData, userdata, addProject }) {
 
   const handleInputChange = (e, key, subject) => {
     const thisProject = findProjectByKey(key);
-    console.log(thisProject);
     let newProjectData = {
       ...thisProject,
       [subject]: e.target.value,
     };
-    console.log(newProjectData);
-    liftUserData("project", key, newProjectData);
-    // setCurrentProjects({
-    //   ...userdata,
-    //   project: { ...currentProjects.project, name: e.target.value },
-    // });
+    liftUserData("projects", key, newProjectData);
   };
 
   return (
-    <div>
+    <div className="container project">
       <RenderProjects
         currentProjects={userdata.projects}
         handleInputChange={handleInputChange}
+        removeProject={removeProject}
       ></RenderProjects>
-      <button className="add btn" onClick={() => addProject("project")}>
-        +
+      <button className="add btn" onClick={() => addProject("projects")}>
+        Add
       </button>
     </div>
   );
