@@ -6,8 +6,8 @@ import EducationInput from "./form_components/EducationInput";
 import ExperienceInput from "./form_components/ExperienceInput";
 import ProjectInput from "./form_components/ProjectInput";
 import TechSkillsInput from "./form_components/TechSkillsInput";
-import ReferencesInput from "./form_components/ReferencesInput";
-export default function Form({ updatedata, userdata, add, remove }) {
+
+export default function Form({ updatedata, userdata, add, remove, prefill }) {
   //child: project, topic = name, value: [subject: value]
   function liftUserData(label, key, data) {
     updatedata(label, key, data);
@@ -15,7 +15,9 @@ export default function Form({ updatedata, userdata, add, remove }) {
 
   return (
     <div id="form">
-      <button id="random-btn"> Randomise Me!</button>
+      <button id="random-btn" onClick={prefill}>
+        Randomise Me!
+      </button>
       <ul className="form-nav">
         <NavItem
           label="Personal Details"
@@ -76,19 +78,6 @@ export default function Form({ updatedata, userdata, add, remove }) {
               }
               userdata={userdata}
             ></TechSkillsInput>
-          }
-        ></NavItem>
-        <NavItem
-          label="References"
-          openForm={
-            <ReferencesInput
-              liftUserData={(child, topic, value) =>
-                liftUserData(child, topic, value)
-              }
-              userdata={userdata}
-              addReference={(section) => add(section)}
-              removeReference={remove}
-            ></ReferencesInput>
           }
         ></NavItem>
       </ul>

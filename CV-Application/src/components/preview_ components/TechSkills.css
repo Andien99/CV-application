@@ -1,0 +1,24 @@
+.label-techSkills {
+  display: grid;
+  font-weight: bold;
+  font-size: 1em;
+}
+
+.output-languages {
+  font-size: 1em;
+  font-weight: 300;
+}
+
+.output-developertools {
+  font-size: 1em;
+  font-weight: 300;
+}
+
+.output-libraries {
+  font-size: 1em;
+  font-weight: 300;
+}
+
+strong {
+  font-weight: bold;
+}

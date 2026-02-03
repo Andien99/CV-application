@@ -1,59 +1,64 @@
 import "./ProjectOutput.css";
-export default function ProjectsOutput({ projects }) {
+function DescriptionOutput(comments) {
+  let commentValue = comments.comments;
   let thisComment;
-  //IIFE that formats project.description into an array seperated by linebreaks
+  //IIFE that formats projects.comments into an array seperated by linebreaks
   (() => {
-    if (projects.description == undefined) return;
-    if (projects.description.includes("\n") == false) {
-      thisComment = [projects.description];
+    if (commentValue == undefined) return;
+    if (commentValue.includes("\n") == false) {
+      thisComment = [commentValue];
     } else {
-      thisComment = projects.description.split("\n");
+      thisComment = commentValue.split("\n");
     }
   })();
 
-  function DescriptionOutput() {
-    if (thisComment == undefined) return;
-    console.log(thisComment);
-    return (
-      <>
-        {thisComment.map((newline) => (
-          <h5>{newline}</h5>
-        ))}
-      </>
-    );
-  }
-
+  if (thisComment == undefined) return;
+  console.log(thisComment);
   return (
-    <div className="output-projects">
-      <header className="label-projects">{projects && "projects"}</header>
-      {projects && <div className="divider"></div>}
-      <div className="subheading-projects">
-        <div className="left-side">
-          <h2 className="projectsTitle">{projects.projectsTitle}</h2>
-          {projects.projectsLink && (
-            <a
-              className="output website"
-              href={projects.projectsLink}
-              target="_blank"
-            >
-              Website
-            </a>
-          )}
-          {projects.sourceCode && (
-            <a
-              className="output src"
-              href={projects.sourceCode}
-              target="_blank"
-            >
-              Source Code
-            </a>
-          )}
+    <>
+      {thisComment.map((newline, index) => (
+        <h5 key={index}>{newline}</h5>
+      ))}
+    </>
+  );
+}
+
+function RenderProjects({ projects }) {
+  return (
+    <>
+      {projects.map((projects) => (
+        <div className="output-projects" key={projects.key}>
+          <div className="left-side">
+            <h2 className="projectsTitle">{projects.name}</h2>
+            {projects.url && (
+              <a className="output website" href={projects.url} target="_blank">
+                Website
+              </a>
+            )}
+            {projects.src && (
+              <a className="output src" href={projects.src} target="_blank">
+                Source Code
+              </a>
+            )}
+          </div>
+          <h2 className="output languages">{projects.languages}</h2>
+          <div className="output description">
+            <DescriptionOutput
+              comments={projects.description}
+            ></DescriptionOutput>
+          </div>
         </div>
-        <h2 className="output languages">{projects.languages}</h2>
-      </div>
-      <div className="output description">
-        <DescriptionOutput></DescriptionOutput>
-      </div>
-    </div>
+      ))}
+    </>
+  );
+}
+
+export default function ProjectsOutput({ projects }) {
+  return (
+    <>
+      <header className="label-projects">{projects && "Projects"}</header>
+      {projects && <div className="divider"></div>}
+      <RenderProjects projects={projects}></RenderProjects>
+    </>
   );
 }

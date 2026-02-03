@@ -1,4 +1,4 @@
-.label-project {
+.label-projects {
   display: grid;
   font-weight: bold;
   font-size: 1em;
@@ -11,7 +11,7 @@
   margin-bottom: 0.5em;
 }
 
-.projectTitle {
+.projectsTitle {
   font-size: 1em;
 }
 

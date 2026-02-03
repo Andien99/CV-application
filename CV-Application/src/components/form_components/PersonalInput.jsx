@@ -1,9 +1,7 @@
-import { useState } from "react";
 export default function PersonalInput({ liftUserData, userdata }) {
-  let thisInput = "personal";
-
-  const handleInputChange = (e) => {
-    liftUserData(thisInput, e.target.name, e.target.value);
+  const handleInputChange = (e, section) => {
+    const newTechSkills = [section, e.target.value];
+    liftUserData("personal", null, newTechSkills);
   };
 
   return (
@@ -15,7 +13,7 @@ export default function PersonalInput({ liftUserData, userdata }) {
         id="name"
         placeholder="John Doe"
         value={userdata.personal.name}
-        onChange={handleInputChange}
+        onChange={(e) => handleInputChange(e, "name")}
       />
       <label htmlFor="mobile-number">Phone number:</label>
       <input
@@ -25,7 +23,7 @@ export default function PersonalInput({ liftUserData, userdata }) {
         placeholder="04-XXXX-XXXX"
         maxLength={10}
         value={userdata.personal.mobileNumber}
-        onChange={handleInputChange}
+        onChange={(e) => handleInputChange(e, "mobileNumber")}
       />
       <label htmlFor="email">Email:</label>
       <input
@@ -34,7 +32,7 @@ export default function PersonalInput({ liftUserData, userdata }) {
         id="email"
         placeholder="johndoe@gmail.com"
         value={userdata.personal.email}
-        onChange={handleInputChange}
+        onChange={(e) => handleInputChange(e, "email")}
       />
       <label htmlFor="linkedin">
         Linkedin (<em>If available</em>):
@@ -45,7 +43,7 @@ export default function PersonalInput({ liftUserData, userdata }) {
         id="linkedin"
         value={userdata.personal.linkedin}
         placeholder="https://www.linkedin.com/in/username"
-        onChange={handleInputChange}
+        onChange={(e) => handleInputChange(e, "linkedin")}
       />
       <label htmlFor="github">Github: </label>
       <input
@@ -54,7 +52,7 @@ export default function PersonalInput({ liftUserData, userdata }) {
         id="github"
         placeholder="https://github.com/username"
         value={userdata.personal.github}
-        onChange={handleInputChange}
+        onChange={(e) => handleInputChange(e, "github")}
       />
       <label htmlFor="portfolio">
         Portfolio Link (<em>If available</em>):
@@ -65,7 +63,7 @@ export default function PersonalInput({ liftUserData, userdata }) {
         id="portfolio"
         placeholder="https://username.github.io/exampleportfolio/"
         value={userdata.personal.portfolio}
-        onChange={handleInputChange}
+        onChange={(e) => handleInputChange(e, "portfolio")}
       />
     </form>
   );

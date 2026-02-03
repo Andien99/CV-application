@@ -3,17 +3,17 @@ import ExperienceOutput from "./preview_ components/ExperienceOutput";
 import PersonalOutput from "./preview_ components/PersonalOutput";
 import ProjectsOutput from "./preview_ components/ProjectsOutput";
 import TechSkillsOutput from "./preview_ components/TechSkillsOutput";
-import ReferencesOutput from "./preview_ components/ReferencesOutput";
-export default function Preview({ data }) {
+export default function Preview({ userdata }) {
+  console.log(userdata);
   return (
     <div id="preview-bg">
       <div className="preview-page">
-        <PersonalOutput personal={data.personal}></PersonalOutput>
-        <EducationOutput education={data.education}></EducationOutput>
-        <ExperienceOutput experience={data.experience}></ExperienceOutput>
-        <ProjectsOutput projects={data.projects}></ProjectsOutput>
-        <TechSkillsOutput techskills={data.techskills}></TechSkillsOutput>
-        <ReferencesOutput references={data.references}></ReferencesOutput>
+        <PersonalOutput personal={userdata.personal}></PersonalOutput>
+        <EducationOutput education={userdata.education}></EducationOutput>
+        <ExperienceOutput experience={userdata.experience}></ExperienceOutput>
+        <ProjectsOutput projects={userdata.projects}></ProjectsOutput>
+        <TechSkillsOutput techSkills={userdata.techSkills}></TechSkillsOutput>
+
         <></>
       </div>
     </div>
